@@ -1,0 +1,60 @@
+data:
+  input_scale: 8
+  image_template: images_{scale}x
+  evaluation_template: ""
+  sh_degree: 3
+  white_background: false
+  evaluate: true
+
+training:
+  iterations: 30000
+  ssim_weight: 0.2
+  lr_consistency_weight: 0.0
+
+optimizer:
+  position_lr_initial: 0.00016
+  position_lr_final: 0.0000016
+  position_lr_delay_multiplier: 0.01
+  feature_lr: 0.0025
+  opacity_lr: 0.025
+  scaling_lr: 0.005
+  rotation_lr: 0.001
+  exposure_lr_initial: 0.01
+  exposure_lr_final: 0.001
+  percent_dense: 0.01
+
+densification:
+  start_iteration: 500
+  end_iteration: 18000
+  interval: 100
+  gradient_threshold: 0.0001
+  opacity_reset_interval: 3000
+
+hierarchy:
+  target_scale: 8
+  pseudo_scales: [2, 4, 8]
+  pseudo_weights: {2: 0.25, 4: 0.55, 8: 1.0}
+  pseudo_image_template: images_x{scale}
+  warmup_iterations: 5000
+  growth_end_iteration: 18000
+  sampling_exponent: 5.0
+  level_initial_value: 0.25
+  level_learning_rate: 0.005
+  regularization_weight: 0.006
+  regularization_min_weight: 0.0
+  gate_temperature: 10.0
+  gate_bias: 3.0
+  routing: {fixed_threshold: 2.5}
+
+reliability:
+  enabled: false
+  scales: []
+  map_template: uncertainty_x{scale}
+  file_extension: .npy
+  minimum_weight: 0.2
+  power: 1.0
+  invert: false
+
+runtime:
+  checkpoint_iterations: []
+  log_interval: 100
